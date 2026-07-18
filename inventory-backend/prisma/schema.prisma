@@ -3,103 +3,117 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
 model item {
-  id               Int                @id @default(autoincrement())
-  itemCode         String             @unique(map: "Item_itemCode_key")
-  particular       String
-  uom              String
-  subsection       String
-  currentStock     Float
-  unitPrice        Float
-  minimumStock     Float
-  createdAt        DateTime           @default(now())
-  updatedAt        DateTime
-  vendorId         Int?
-  batchNumber      String?
-  rackNumber       String?
-  expiryDate       DateTime?
-  vendor           vendor?            @relation(fields: [vendorId], references: [id], map: "Item_vendorId_fkey")
+  id           Int       @id @default(autoincrement())
+  itemCode     String    @unique @map("itemcode")
+  particular   String
+  uom          String
+  subsection   String
+  currentStock Float     @map("currentstock")
+  unitPrice    Float     @map("unitprice")
+  minimumStock Float     @map("minimumstock")
+  createdAt    DateTime  @default(now()) @map("createdat")
+  updatedAt    DateTime  @map("updatedat")
+  vendorId     Int?      @map("vendorid")
+  batchNumber  String?   @map("batchnumber")
+  rackNumber   String?   @map("racknumber")
+  expiryDate   DateTime? @map("expirydate")
+
+  vendor           vendor?            @relation(fields: [vendorId], references: [id])
   pricehistory     pricehistory[]
   stocktransaction stocktransaction[]
 
-  @@index([vendorId], map: "Item_vendorId_fkey")
+  @@index([vendorId])
+  @@map("item")
 }
 
 model pricehistory {
   id         Int      @id @default(autoincrement())
-  itemId     Int
-  oldPrice   Float
-  newPrice   Float
+  itemId     Int      @map("itemid")
+  oldPrice   Float    @map("oldprice")
+  newPrice   Float    @map("newprice")
   difference Float
   percentage Float
-  createdAt  DateTime @default(now())
-  item       item     @relation(fields: [itemId], references: [id], map: "pricehistory_itemId_fkey")
+  createdAt  DateTime @default(now()) @map("createdat")
 
-  @@index([itemId], map: "pricehistory_itemId_fkey")
+  item item @relation(fields: [itemId], references: [id])
+
+  @@index([itemId])
+  @@map("pricehistory")
 }
 
 model purchase {
   id           Int      @id @default(autoincrement())
-  itemId       Int
-  vendorId     Int
+  itemId       Int      @map("itemid")
+  vendorId     Int      @map("vendorid")
   quantity     Float
-  unitPrice    Float
-  totalAmount  Float
-  invoiceNo    String?
-  purchaseDate DateTime
+  unitPrice    Float    @map("unitprice")
+  totalAmount  Float    @map("totalamount")
+  invoiceNo    String?  @map("invoiceno")
+  purchaseDate DateTime @map("purchasedate")
   remarks      String?
-  createdAt    DateTime @default(now())
+  createdAt    DateTime @default(now()) @map("createdat")
+
+  @@map("purchase")
 }
 
 model stocktransaction {
   id              Int       @id @default(autoincrement())
-  itemId          Int
-  transactionType String
+  itemId          Int       @map("itemid")
+  transactionType String    @map("transactiontype")
   quantity        Float
-  unitPrice       Float
-  stockBefore     Float
-  stockAfter      Float
-  totalAmount     Float
-  employeeName    String?
-  employeeId      String?
+  unitPrice       Float     @map("unitprice")
+  stockBefore     Float     @map("stockbefore")
+  stockAfter      Float     @map("stockafter")
+  totalAmount     Float     @map("totalamount")
+  employeeName    String?   @map("employeename")
+  employeeId      String?   @map("employeeid")
   department      String?
   remarks         String?
-  createdAt       DateTime  @default(now())
-  batchNumber     String?
-  expiryDate      DateTime?
-  userId          Int?
-  item            item      @relation(fields: [itemId], references: [id], map: "StockTransaction_itemId_fkey")
-  user            user?     @relation(fields: [userId], references: [id], map: "StockTransaction_userId_fkey")
+  createdAt       DateTime  @default(now()) @map("createdat")
+  batchNumber     String?   @map("batchnumber")
+  expiryDate      DateTime? @map("expirydate")
+  userId          Int?      @map("userid")
 
-  @@index([itemId], map: "StockTransaction_itemId_fkey")
-  @@index([userId], map: "StockTransaction_userId_fkey")
+  item item  @relation(fields: [itemId], references: [id])
+  user user? @relation(fields: [userId], references: [id])
+
+  @@index([itemId])
+  @@index([userId])
+  @@map("stocktransaction")
 }
 
 model user {
-  id               Int                @id @default(autoincrement())
-  name             String
-  email            String             @unique(map: "User_email_key")
-  password         String
-  role             String             @default("STAFF")
-  isActive         Boolean            @default(true)
-  createdAt        DateTime           @default(now())
-  updatedAt        DateTime
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      String   @default("STAFF")
+  isActive  Boolean  @map("isactive")
+  createdAt DateTime @default(now()) @map("createdat")
+  updatedAt DateTime @map("updatedat")
+
   stocktransaction stocktransaction[]
+
+  @@map("user")
 }
 
 model vendor {
   id            Int      @id @default(autoincrement())
-  vendorCode    String   @unique(map: "Vendor_vendorCode_key")
-  vendorName    String
-  contactPerson String?
+  vendorCode    String   @unique @map("vendorcode")
+  vendorName    String   @map("vendorname")
+  contactPerson String?  @map("contactperson")
   phone         String?
   email         String?
-  gstNumber     String?
+  gstNumber     String?  @map("gstnumber")
   address       String?
-  createdAt     DateTime @default(now())
-  item          item[]
+  createdAt     DateTime @default(now()) @map("createdat")
+
+  item item[]
+
+  @@map("vendor")
 }
