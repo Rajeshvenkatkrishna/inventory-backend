@@ -1,0 +1,105 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model item {
+  id               Int                @id @default(autoincrement())
+  itemCode         String             @unique(map: "Item_itemCode_key")
+  particular       String
+  uom              String
+  subsection       String
+  currentStock     Float
+  unitPrice        Float
+  minimumStock     Float
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime
+  vendorId         Int?
+  batchNumber      String?
+  rackNumber       String?
+  expiryDate       DateTime?
+  vendor           vendor?            @relation(fields: [vendorId], references: [id], map: "Item_vendorId_fkey")
+  pricehistory     pricehistory[]
+  stocktransaction stocktransaction[]
+
+  @@index([vendorId], map: "Item_vendorId_fkey")
+}
+
+model pricehistory {
+  id         Int      @id @default(autoincrement())
+  itemId     Int
+  oldPrice   Float
+  newPrice   Float
+  difference Float
+  percentage Float
+  createdAt  DateTime @default(now())
+  item       item     @relation(fields: [itemId], references: [id], map: "pricehistory_itemId_fkey")
+
+  @@index([itemId], map: "pricehistory_itemId_fkey")
+}
+
+model purchase {
+  id           Int      @id @default(autoincrement())
+  itemId       Int
+  vendorId     Int
+  quantity     Float
+  unitPrice    Float
+  totalAmount  Float
+  invoiceNo    String?
+  purchaseDate DateTime
+  remarks      String?
+  createdAt    DateTime @default(now())
+}
+
+model stocktransaction {
+  id              Int       @id @default(autoincrement())
+  itemId          Int
+  transactionType String
+  quantity        Float
+  unitPrice       Float
+  stockBefore     Float
+  stockAfter      Float
+  totalAmount     Float
+  employeeName    String?
+  employeeId      String?
+  department      String?
+  remarks         String?
+  createdAt       DateTime  @default(now())
+  batchNumber     String?
+  expiryDate      DateTime?
+  userId          Int?
+  item            item      @relation(fields: [itemId], references: [id], map: "StockTransaction_itemId_fkey")
+  user            user?     @relation(fields: [userId], references: [id], map: "StockTransaction_userId_fkey")
+
+  @@index([itemId], map: "StockTransaction_itemId_fkey")
+  @@index([userId], map: "StockTransaction_userId_fkey")
+}
+
+model user {
+  id               Int                @id @default(autoincrement())
+  name             String
+  email            String             @unique(map: "User_email_key")
+  password         String
+  role             String             @default("STAFF")
+  isActive         Boolean            @default(true)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime
+  stocktransaction stocktransaction[]
+}
+
+model vendor {
+  id            Int      @id @default(autoincrement())
+  vendorCode    String   @unique(map: "Vendor_vendorCode_key")
+  vendorName    String
+  contactPerson String?
+  phone         String?
+  email         String?
+  gstNumber     String?
+  address       String?
+  createdAt     DateTime @default(now())
+  item          item[]
+}
