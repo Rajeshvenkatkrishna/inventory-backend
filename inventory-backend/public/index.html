@@ -404,7 +404,7 @@
               <div id="issue-selected-item" style="display:none;margin-top:6px;padding:6px 10px;background:var(--bg);border-radius:6px;font-size:12px;color:var(--text2);border:1px solid var(--border)"></div>
             </div>
             <div class="form-group"><label class="form-label">Quantity *</label><input type="number" class="form-input" id="issue-qty-input" placeholder="0" min="1"/></div>
-            <div class="form-group"><label class="form-label">Indent number</label><input type="text" class="form-input" id="issue-item-Indent number" placeholder="Optional"/></div>
+            <div class="form-group"><label class="form-label">indentNumber</label><input type="text" class="form-input" id="issue-item-indentNumber" placeholder="Optional"/></div>
             <div class="form-group"><label class="form-label">Batch Number</label><input type="text" class="form-input" id="issue-batch" placeholder="e.g. BT-2024-01-01"/></div>
             <div class="form-group"><label class="form-label">Expiry Date</label><input type="date" class="form-input" id="issue-expiry"/></div>
           </div>
@@ -463,7 +463,7 @@
               <div id="return-selected-item" style="display:none;margin-top:6px;padding:6px 10px;background:var(--bg);border-radius:6px;font-size:12px;color:var(--text2);border:1px solid var(--border)"></div>
             </div>
             <div class="form-group"><label class="form-label">Return Quantity *</label><input type="number" class="form-input" id="return-qty-input" placeholder="0" min="1"/></div>
-            <div class="form-group"><label class="form-label">Indent number</label><input type="text" class="form-input" id="return-item-Indent number" placeholder="Optional"/></div>
+            <div class="form-group"><label class="form-label">indentNumber</label><input type="text" class="form-input" id="return-item-indentNumber" placeholder="Optional"/></div>
             <div class="form-group"><label class="form-label">Batch Number</label><input type="text" class="form-input" id="return-batch" placeholder="e.g. BT-2024-01-01"/></div>
             <div class="form-group"><label class="form-label">Expiry Date</label><input type="date" class="form-input" id="return-expiry"/></div>
           </div>
@@ -549,7 +549,7 @@
       </div>
       <div style="margin-top:14px"><button class="btn btn-primary" onclick="loadLedger()">View Ledger</button></div>
     </div>
-    <div class="table-wrap"><table><thead><tr><th>Date</th><th>Item</th><th>Type</th><th>Qty</th><th>Before</th><th>After</th><th>Balance</th><th>Employee</th><th>Indent number</th></tr></thead><tbody id="ledger-body"></tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>Date</th><th>Item</th><th>Type</th><th>Qty</th><th>Before</th><th>After</th><th>Balance</th><th>Employee</th><th>indentNumber</th></tr></thead><tbody id="ledger-body"></tbody></table></div>
   </div>
 </div>
 
@@ -580,15 +580,15 @@
     </div>
     <div class="report-tab-content" id="rtab-inward">
       <div class="export-bar"><div><div class="export-title">Inward / Purchase Transactions</div><div class="export-sub">All stock-in events with price details</div></div><button class="btn btn-excel btn-sm" onclick="exportInwardSheet()">⬇ Export Sheet</button></div>
-      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Item Code</th><th>Particular</th><th>Subsection</th><th>Qty</th><th>Unit Price (₹)</th><th>Total Amount (₹)</th><th>Vendor</th><th>Indent number</th></tr></thead><tbody id="report-inward-body"></tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Item Code</th><th>Particular</th><th>Subsection</th><th>Qty</th><th>Unit Price (₹)</th><th>Total Amount (₹)</th><th>Vendor</th><th>indentNumber</th></tr></thead><tbody id="report-inward-body"></tbody></table></div>
     </div>
     <div class="report-tab-content" id="rtab-outward">
       <div class="export-bar"><div><div class="export-title">Outward / Issue Transactions</div><div class="export-sub">Stock issued to employees / departments</div></div><button class="btn btn-excel btn-sm" onclick="exportOutwardSheet()">⬇ Export Sheet</button></div>
-      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Item Code</th><th>Particular</th><th>Subsection</th><th>Qty</th><th>Employee</th><th>Dept</th><th>Before</th><th>After</th><th>Indent number</th></tr></thead><tbody id="report-outward-body"></tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Item Code</th><th>Particular</th><th>Subsection</th><th>Qty</th><th>Employee</th><th>Dept</th><th>Before</th><th>After</th><th>indentNumber</th></tr></thead><tbody id="report-outward-body"></tbody></table></div>
     </div>
     <div class="report-tab-content" id="rtab-returns">
       <div class="export-bar"><div><div class="export-title">Return Transactions</div><div class="export-sub">Materials returned back to inventory</div></div><button class="btn btn-excel btn-sm" onclick="exportReturnsSheet()">⬇ Export Sheet</button></div>
-      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Item Code</th><th>Particular</th><th>Subsection</th><th>Qty</th><th>Employee</th><th>Dept</th><th>Before</th><th>After</th><th>Indent number</th></tr></thead><tbody id="report-returns-body"></tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Item Code</th><th>Particular</th><th>Subsection</th><th>Qty</th><th>Employee</th><th>Dept</th><th>Before</th><th>After</th><th>indentNumber</th></tr></thead><tbody id="report-returns-body"></tbody></table></div>
     </div>
     <div class="report-tab-content" id="rtab-subsection">
       <div class="export-bar"><div><div class="export-title">Category-wise Summary</div><div class="export-sub">Stock value grouped by subsection</div></div><button class="btn btn-excel btn-sm" onclick="exportCategorySheet()">⬇ Export Sheet</button></div>
@@ -1044,7 +1044,7 @@ async function loadLedger(){
     const data=await(await fetch(url)).json();
     const tbody=document.getElementById('ledger-body');
     if(!data.length){tbody.innerHTML=`<tr><td colspan="9"><div class="empty-state"><div class="empty-icon">📒</div><div>No transactions found</div></div></td></tr>`;return;}
-    tbody.innerHTML=data.map(t=>`<tr><td>${new Date(t.createdAt).toLocaleDateString('en-IN')}</td><td>${t.item?t.item.particular:'—'}</td><td>${t.transactionType}</td><td class="td-mono">${t.quantity}</td><td class="td-mono">${t.stockBefore}</td><td class="td-mono">${t.stockAfter}</td><td><b>${t.stockAfter}</b></td><td>${t.employeeName||'—'}</td><td>${t.Indent number||'—'}</td></tr>`).join('');
+    tbody.innerHTML=data.map(t=>`<tr><td>${new Date(t.createdAt).toLocaleDateString('en-IN')}</td><td>${t.item?t.item.particular:'—'}</td><td>${t.transactionType}</td><td class="td-mono">${t.quantity}</td><td class="td-mono">${t.stockBefore}</td><td class="td-mono">${t.stockAfter}</td><td><b>${t.stockAfter}</b></td><td>${t.employeeName||'—'}</td><td>${t.indentNumber||'—'}</td></tr>`).join('');
   }catch(e){alert('Failed to load ledger');}
 }
 
@@ -1318,13 +1318,13 @@ function updateModalUnitPrice(){const total=parseFloat(document.getElementById('
 async function submitPurchase(){
   const selectedId=document.getElementById('restock-select').value,name=document.getElementById('p-name').value.trim();
   const quantity=Number(document.getElementById('p-qty').value),unitPrice=Number(document.getElementById('p-price').value);
-  const Indent number=document.getElementById('p-notes').value,vendorId=document.getElementById('vendor-select').value,batchNumber=document.getElementById('p-batch').value.trim(),expiryDate=document.getElementById('p-expiry').value||null;
+  const indentNumber=document.getElementById('p-notes').value,vendorId=document.getElementById('vendor-select').value,batchNumber=document.getElementById('p-batch').value.trim(),expiryDate=document.getElementById('p-expiry').value||null;
   if(!quantity||quantity<=0){alert('Please enter valid quantity');return;}
   try{
     if(selectedId){
       const selItem=inventory.find(i=>i.id===selectedId);
       if(!selItem){alert('Selected item not found');return;}
-      const r=await fetch(`${API_BASE}/stock/inward`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({itemCode:selItem.itemCode,quantity,unitPrice,Indent number,batchNumber:batchNumber||undefined,expiryDate:expiryDate||undefined,vendorId:vendorId||undefined})});
+      const r=await fetch(`${API_BASE}/stock/inward`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({itemCode:selItem.itemCode,quantity,unitPrice,indentNumber,batchNumber:batchNumber||undefined,expiryDate:expiryDate||undefined,vendorId:vendorId||undefined})});
       if(!r.ok){const e=await r.json().catch(()=>({}));alert('Restock failed: '+(e.error||e.message||JSON.stringify(e)));return;}
       alert('Stock Added');
     }else{
@@ -1427,7 +1427,7 @@ document.addEventListener('click',function(e){
 function addToIssueCart(){
   const itemCode=document.getElementById('issue-item-select').value;
   const qty=Number(document.getElementById('issue-qty-input').value);
-  const Indent number=document.getElementById('issue-item-Indent number').value.trim();
+  const indentNumber=document.getElementById('issue-item-indentNumber').value.trim();
   const batchNumber=document.getElementById('issue-batch').value.trim();
   const expiryDate=document.getElementById('issue-expiry').value||null;
   if(!itemCode){alert('Please select an item');return;}
@@ -1437,10 +1437,10 @@ function addToIssueCart(){
   const existing=issueCart.find(c=>c.itemCode===itemCode);
   const totalQtyInCart=existing?(existing.qty+qty):qty;
   if(totalQtyInCart>item.currentStock){alert(`Insufficient stock. Available: ${fmt(item.currentStock)} ${item.uom}, already in cart: ${existing?existing.qty:0}`);return;}
-  if(existing){existing.qty+=qty;if(Indent number)existing.Indent number=(existing.Indent number?existing.Indent number+'; ':'')+Indent number;}
-  else{issueCart.push({itemCode,name:item.name,uom:item.uom,qty,Indent number,batchNumber,expiryDate,availableStock:item.currentStock});}
+  if(existing){existing.qty+=qty;if(indentNumber)existing.indentNumber=(existing.indentNumber?existing.indentNumber+'; ':'')+indentNumber;}
+  else{issueCart.push({itemCode,name:item.name,uom:item.uom,qty,indentNumber,batchNumber,expiryDate,availableStock:item.currentStock});}
   document.getElementById('issue-qty-input').value='';
-  document.getElementById('issue-item-Indent number').value='';
+  document.getElementById('issue-item-indentNumber').value='';
   document.getElementById('issue-batch').value='';
   document.getElementById('issue-expiry').value='';
   renderIssueCart();
@@ -1458,7 +1458,7 @@ function renderIssueCart(){
   container.innerHTML=issueCart.map((c,i)=>`<div class="cart-item">
     <div class="cart-item-info">
       <div class="cart-item-name">${c.name}</div>
-      <div class="cart-item-meta">${c.itemCode} · ${c.uom}${c.Indent number?` · ${c.Indent number}`:''}</div>
+      <div class="cart-item-meta">${c.itemCode} · ${c.uom}${c.indentNumber?` · ${c.indentNumber}`:''}</div>
     </div>
     <span class="cart-item-qty">×${fmt(c.qty)}</span>
     <span class="cart-item-remove" onclick="removeFromIssueCart(${i})">✕</span>
@@ -1474,7 +1474,7 @@ async function submitIssueCart(){
   const results=[];let errors=[];
   for(const c of issueCart){
     try{
-      const r=await fetch(`${API_BASE}/stock/outward`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({itemCode:c.itemCode,quantity:c.qty,employeeName,employeeId,department,Indent number:c.Indent number||''})});
+      const r=await fetch(`${API_BASE}/stock/outward`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({itemCode:c.itemCode,quantity:c.qty,employeeName,employeeId,department,indentNumber:c.indentNumber||''})});
       const data=await r.json();
       if(!r.ok)errors.push(`${c.name}: ${data.error||'Failed'}`);
       else results.push({...c,success:true});
@@ -1501,17 +1501,17 @@ async function submitIssueCart(){
 function addToReturnCart(){
   const itemCode=document.getElementById('return-item-select').value;
   const qty=Number(document.getElementById('return-qty-input').value);
-  const Indent number=document.getElementById('return-item-Indent number').value.trim();
+  const indentNumber=document.getElementById('return-item-indentNumber').value.trim();
   const batchNumber=document.getElementById('return-batch').value.trim();
   const expiryDate=document.getElementById('return-expiry').value||null;
   if(!itemCode){alert('Please select an item');return;}
   if(!qty||qty<=0){alert('Please enter a valid quantity');return;}
   const item=inventory.find(i=>(i.itemCode||i.id)===itemCode);
   const existing=returnCart.find(c=>c.itemCode===itemCode);
-  if(existing){existing.qty+=qty;if(Indent number)existing.Indent number=(existing.Indent number?existing.Indent number+'; ':'')+Indent number;}
-  else{returnCart.push({itemCode,name:item?item.name:itemCode,uom:item?item.uom:'',qty,Indent number,batchNumber,expiryDate});}
+  if(existing){existing.qty+=qty;if(indentNumber)existing.indentNumber=(existing.indentNumber?existing.indentNumber+'; ':'')+indentNumber;}
+  else{returnCart.push({itemCode,name:item?item.name:itemCode,uom:item?item.uom:'',qty,indentNumber,batchNumber,expiryDate});}
   document.getElementById('return-qty-input').value='';
-  document.getElementById('return-item-Indent number').value='';
+  document.getElementById('return-item-indentNumber').value='';
   document.getElementById('return-batch').value='';
   document.getElementById('return-expiry').value='';
   renderReturnCart();
@@ -1529,7 +1529,7 @@ function renderReturnCart(){
   container.innerHTML=returnCart.map((c,i)=>`<div class="cart-item">
     <div class="cart-item-info">
       <div class="cart-item-name">${c.name}</div>
-      <div class="cart-item-meta">${c.itemCode} · ${c.uom}${c.Indent number?` · ${c.Indent number}`:''}</div>
+      <div class="cart-item-meta">${c.itemCode} · ${c.uom}${c.indentNumber?` · ${c.indentNumber}`:''}</div>
     </div>
     <span class="cart-item-qty" style="color:var(--accent)">+${fmt(c.qty)}</span>
     <span class="cart-item-remove" onclick="removeFromReturnCart(${i})">✕</span>
@@ -1546,7 +1546,7 @@ async function submitReturnCart(){
   const results=[];let errors=[];
   for(const c of returnCart){
     try{
-      const r=await fetch(`${API_BASE}/stock/return`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({itemCode:c.itemCode,quantity:c.qty,employeeName,employeeId,department,returnDate,Indent number:c.Indent number||''})});
+      const r=await fetch(`${API_BASE}/stock/return`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({itemCode:c.itemCode,quantity:c.qty,employeeName,employeeId,department,returnDate,indentNumber:c.indentNumber||''})});
       const data=await r.json();
       if(!r.ok)errors.push(`${c.name}: ${data.error||'Failed'}`);
       else results.push({...c,success:true});
@@ -1583,7 +1583,7 @@ async function renderHistoryTable(){
     tbody.innerHTML=displayData.map(t=>{
       const prev=prevPriceMap[t.id];let prevCell='—',changeCell='—';
       if(prev!==null){prevCell=`₹${fmt(prev)}`;const diff=Number(t.unitPrice)-prev;const pct=prev>0?((diff/prev)*100).toFixed(1):null;if(diff===0){changeCell=`<span style="color:var(--text2);font-family:var(--mono);font-size:12px">– No change</span>`;}else{const color=diff>0?'var(--danger)':'var(--accent)';const arrow=diff>0?'↑':'↓';changeCell=`<span style="color:${color};font-weight:600;font-family:var(--mono);font-size:12px">${arrow} ₹${fmt(Math.abs(diff))}${pct!==null?` (${pct}%)`:''}</span>`;}}
-      return`<tr><td class="td-mono">${new Date(t.createdAt).toLocaleDateString('en-IN')}</td><td><strong>${t.item?.particular||'-'}</strong></td><td>${t.item?.subsection||'-'}</td><td class="td-mono">+${t.quantity}</td><td class="td-mono">₹${fmt(t.unitPrice)}</td><td class="td-mono">₹${fmt(t.totalAmount)}</td><td class="td-mono">${prevCell}</td><td>${changeCell}</td><td>${t.Indent number||'—'}</td><td>${t.vendor?.vendorName||'—'}</td></tr>`;
+      return`<tr><td class="td-mono">${new Date(t.createdAt).toLocaleDateString('en-IN')}</td><td><strong>${t.item?.particular||'-'}</strong></td><td>${t.item?.subsection||'-'}</td><td class="td-mono">+${t.quantity}</td><td class="td-mono">₹${fmt(t.unitPrice)}</td><td class="td-mono">₹${fmt(t.totalAmount)}</td><td class="td-mono">${prevCell}</td><td>${changeCell}</td><td>${t.indentNumber||'—'}</td><td>${t.vendor?.vendorName||'—'}</td></tr>`;
     }).join('');
   }catch(e){console.error(e);}
 }
@@ -1650,11 +1650,11 @@ async function loadReports(){
     }).join('');
 
     const inward=transactions.filter(t=>t.transactionType==='INWARD');
-    document.getElementById('report-inward-body').innerHTML=!inward.length?`<tr><td colspan="9"><div class="empty-state"><div class="empty-icon">📥</div><div>No inward transactions yet</div></div></td></tr>`:inward.map(t=>`<tr><td class="td-mono">${new Date(t.createdAt).toLocaleDateString('en-IN')}</td><td class="td-mono" style="font-size:11.5px;color:var(--text3)">${t.item?.itemCode||'—'}</td><td><strong>${t.item?.particular||'—'}</strong></td><td>${subsectionBadge(t.item?.subsection||'')}</td><td class="td-mono" style="color:var(--accent)">+${t.quantity}</td><td class="td-mono">₹${fmt(t.unitPrice)}</td><td class="td-mono">₹${fmt(t.totalAmount)}</td><td>${t.vendor?.vendorName||'—'}</td><td>${t.Indent number||'—'}</td></tr>`).join('');
+    document.getElementById('report-inward-body').innerHTML=!inward.length?`<tr><td colspan="9"><div class="empty-state"><div class="empty-icon">📥</div><div>No inward transactions yet</div></div></td></tr>`:inward.map(t=>`<tr><td class="td-mono">${new Date(t.createdAt).toLocaleDateString('en-IN')}</td><td class="td-mono" style="font-size:11.5px;color:var(--text3)">${t.item?.itemCode||'—'}</td><td><strong>${t.item?.particular||'—'}</strong></td><td>${subsectionBadge(t.item?.subsection||'')}</td><td class="td-mono" style="color:var(--accent)">+${t.quantity}</td><td class="td-mono">₹${fmt(t.unitPrice)}</td><td class="td-mono">₹${fmt(t.totalAmount)}</td><td>${t.vendor?.vendorName||'—'}</td><td>${t.indentNumber||'—'}</td></tr>`).join('');
     const outward=transactions.filter(t=>t.transactionType==='OUTWARD');
-    document.getElementById('report-outward-body').innerHTML=!outward.length?`<tr><td colspan="10"><div class="empty-state"><div class="empty-icon">📤</div><div>No outward transactions yet</div></div></td></tr>`:outward.map(t=>`<tr><td class="td-mono">${new Date(t.createdAt).toLocaleDateString('en-IN')}</td><td class="td-mono" style="font-size:11.5px;color:var(--text3)">${t.item?.itemCode||'—'}</td><td><strong>${t.item?.particular||'—'}</strong></td><td>${subsectionBadge(t.item?.subsection||'')}</td><td class="td-mono" style="color:var(--accent2)">-${t.quantity}</td><td>${t.employeeName||'—'}</td><td>${t.department||'—'}</td><td class="td-mono">${t.stockBefore}</td><td class="td-mono">${t.stockAfter}</td><td>${t.Indent number||'—'}</td></tr>`).join('');
+    document.getElementById('report-outward-body').innerHTML=!outward.length?`<tr><td colspan="10"><div class="empty-state"><div class="empty-icon">📤</div><div>No outward transactions yet</div></div></td></tr>`:outward.map(t=>`<tr><td class="td-mono">${new Date(t.createdAt).toLocaleDateString('en-IN')}</td><td class="td-mono" style="font-size:11.5px;color:var(--text3)">${t.item?.itemCode||'—'}</td><td><strong>${t.item?.particular||'—'}</strong></td><td>${subsectionBadge(t.item?.subsection||'')}</td><td class="td-mono" style="color:var(--accent2)">-${t.quantity}</td><td>${t.employeeName||'—'}</td><td>${t.department||'—'}</td><td class="td-mono">${t.stockBefore}</td><td class="td-mono">${t.stockAfter}</td><td>${t.indentNumber||'—'}</td></tr>`).join('');
     const returns=transactions.filter(t=>t.transactionType==='RETURN');
-    document.getElementById('report-returns-body').innerHTML=!returns.length?`<tr><td colspan="10"><div class="empty-state"><div class="empty-icon">🛒</div><div>No return transactions yet</div></div></td></tr>`:returns.map(t=>`<tr><td class="td-mono">${new Date(t.createdAt).toLocaleDateString('en-IN')}</td><td class="td-mono" style="font-size:11.5px;color:var(--text3)">${t.item?.itemCode||'—'}</td><td><strong>${t.item?.particular||'—'}</strong></td><td>${subsectionBadge(t.item?.subsection||'')}</td><td class="td-mono" style="color:var(--info)">+${t.quantity}</td><td>${t.employeeName||'—'}</td><td>${t.department||'—'}</td><td class="td-mono">${t.stockBefore}</td><td class="td-mono">${t.stockAfter}</td><td>${t.Indent number||'—'}</td></tr>`).join('');
+    document.getElementById('report-returns-body').innerHTML=!returns.length?`<tr><td colspan="10"><div class="empty-state"><div class="empty-icon">🛒</div><div>No return transactions yet</div></div></td></tr>`:returns.map(t=>`<tr><td class="td-mono">${new Date(t.createdAt).toLocaleDateString('en-IN')}</td><td class="td-mono" style="font-size:11.5px;color:var(--text3)">${t.item?.itemCode||'—'}</td><td><strong>${t.item?.particular||'—'}</strong></td><td>${subsectionBadge(t.item?.subsection||'')}</td><td class="td-mono" style="color:var(--info)">+${t.quantity}</td><td>${t.employeeName||'—'}</td><td>${t.department||'—'}</td><td class="td-mono">${t.stockBefore}</td><td class="td-mono">${t.stockAfter}</td><td>${t.indentNumber||'—'}</td></tr>`).join('');
     const subMap={};items.forEach(item=>{const s=item.subsection;if(!subMap[s])subMap[s]={items:[],value:0};subMap[s].items.push(item);subMap[s].value+=item.currentStock*item.unitPrice;});
     const subSorted=Object.entries(subMap).sort((a,b)=>b[1].value-a[1].value);
     const colors=['#2a6e4f','#c4541a','#1a5f8a','#8a5c1a','#6a2a7a','#2a5a7a','#7a2a2a','#4a6a2a','#5a4a7a','#2a7a6a','#7a5a2a'];
@@ -1674,9 +1674,9 @@ function exportInventorySheet(){
   const data=items.map((item,idx)=>{const tx=txMap[item.itemCode]||{};const s=stockStatus({currentStock:item.currentStock,minStock:item.minimumStock});return{'#':idx+1,'Item Code':item.itemCode||'','Particular':item.particular,'Subsection':item.subsection,'UOM':item.uom,'Batch Number':item.batchNumber||'','Rack Number':item.rackNumber||'','Unit Price (₹)':item.unitPrice,'Current Stock':item.currentStock,'Stock Value (₹)':parseFloat((item.currentStock*item.unitPrice).toFixed(2)),'Min Stock':item.minimumStock,'Expiry Date':item.expiryDate?new Date(item.expiryDate).toLocaleDateString('en-IN'):'','Status':s.label.replace(/[✓↓⚠]/g,'').trim(),'Total Inward':tx.INWARD||0,'Total Outward':tx.OUTWARD||0,'Total Returned':tx.RETURN||0};});
   const ws=XLSX.utils.json_to_sheet(data);autoWidth(ws,data);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Inventory');XLSX.writeFile(wb,`Inventory_Report_${today()}.xlsx`);
 }
-function exportInwardSheet(){const tx=_reportTransactions.filter(t=>t.transactionType==='INWARD');if(!tx.length){alert('No inward transactions.');return;}const data=tx.map(t=>({'Date':xlsDate(t.createdAt),'Item Code':t.item?.itemCode||'','Particular':t.item?.particular||'','Subsection':t.item?.subsection||'','Quantity':t.quantity,'Unit Price (₹)':t.unitPrice,'Total Amount (₹)':t.totalAmount,'Vendor':t.vendor?.vendorName||'','Indent number':t.Indent number||''}));const ws=XLSX.utils.json_to_sheet(data);autoWidth(ws,data);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Inward');XLSX.writeFile(wb,`Inward_Transactions_${today()}.xlsx`);}
-function exportOutwardSheet(){const tx=_reportTransactions.filter(t=>t.transactionType==='OUTWARD');if(!tx.length){alert('No outward transactions.');return;}const data=tx.map(t=>({'Date':xlsDate(t.createdAt),'Item Code':t.item?.itemCode||'','Particular':t.item?.particular||'','Subsection':t.item?.subsection||'','Quantity':t.quantity,'Employee':t.employeeName||'','Employee ID':t.employeeId||'','Department':t.department||'','Stock Before':t.stockBefore,'Stock After':t.stockAfter,'Indent number':t.Indent number||''}));const ws=XLSX.utils.json_to_sheet(data);autoWidth(ws,data);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Outward');XLSX.writeFile(wb,`Outward_Transactions_${today()}.xlsx`);}
-function exportReturnsSheet(){const tx=_reportTransactions.filter(t=>t.transactionType==='RETURN');if(!tx.length){alert('No return transactions.');return;}const data=tx.map(t=>({'Date':xlsDate(t.createdAt),'Item Code':t.item?.itemCode||'','Particular':t.item?.particular||'','Subsection':t.item?.subsection||'','Quantity':t.quantity,'Employee':t.employeeName||'','Employee ID':t.employeeId||'','Department':t.department||'','Stock Before':t.stockBefore,'Stock After':t.stockAfter,'Indent number':t.Indent number||''}));const ws=XLSX.utils.json_to_sheet(data);autoWidth(ws,data);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Returns');XLSX.writeFile(wb,`Return_Transactions_${today()}.xlsx`);}
+function exportInwardSheet(){const tx=_reportTransactions.filter(t=>t.transactionType==='INWARD');if(!tx.length){alert('No inward transactions.');return;}const data=tx.map(t=>({'Date':xlsDate(t.createdAt),'Item Code':t.item?.itemCode||'','Particular':t.item?.particular||'','Subsection':t.item?.subsection||'','Quantity':t.quantity,'Unit Price (₹)':t.unitPrice,'Total Amount (₹)':t.totalAmount,'Vendor':t.vendor?.vendorName||'','indentNumber':t.indentNumber||''}));const ws=XLSX.utils.json_to_sheet(data);autoWidth(ws,data);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Inward');XLSX.writeFile(wb,`Inward_Transactions_${today()}.xlsx`);}
+function exportOutwardSheet(){const tx=_reportTransactions.filter(t=>t.transactionType==='OUTWARD');if(!tx.length){alert('No outward transactions.');return;}const data=tx.map(t=>({'Date':xlsDate(t.createdAt),'Item Code':t.item?.itemCode||'','Particular':t.item?.particular||'','Subsection':t.item?.subsection||'','Quantity':t.quantity,'Employee':t.employeeName||'','Employee ID':t.employeeId||'','Department':t.department||'','Stock Before':t.stockBefore,'Stock After':t.stockAfter,'indentNumber':t.indentNumber||''}));const ws=XLSX.utils.json_to_sheet(data);autoWidth(ws,data);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Outward');XLSX.writeFile(wb,`Outward_Transactions_${today()}.xlsx`);}
+function exportReturnsSheet(){const tx=_reportTransactions.filter(t=>t.transactionType==='RETURN');if(!tx.length){alert('No return transactions.');return;}const data=tx.map(t=>({'Date':xlsDate(t.createdAt),'Item Code':t.item?.itemCode||'','Particular':t.item?.particular||'','Subsection':t.item?.subsection||'','Quantity':t.quantity,'Employee':t.employeeName||'','Employee ID':t.employeeId||'','Department':t.department||'','Stock Before':t.stockBefore,'Stock After':t.stockAfter,'indentNumber':t.indentNumber||''}));const ws=XLSX.utils.json_to_sheet(data);autoWidth(ws,data);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Returns');XLSX.writeFile(wb,`Return_Transactions_${today()}.xlsx`);}
 function exportCategorySheet(){const items=_reportItems;if(!items.length){alert('No data.');return;}const subMap={};items.forEach(item=>{const s=item.subsection;if(!subMap[s])subMap[s]={items:[],value:0};subMap[s].items.push(item);subMap[s].value+=item.currentStock*item.unitPrice;});const data=Object.entries(subMap).sort((a,b)=>b[1].value-a[1].value).map(([sub,d])=>({'Subsection':sub,'Total Items':d.items.length,'Stock Value (₹)':parseFloat(d.value.toFixed(2)),'Zero Stock':d.items.filter(i=>i.currentStock===0).length,'Low Stock':d.items.filter(i=>i.currentStock>0&&i.currentStock<i.minimumStock).length,'OK Stock':d.items.filter(i=>i.currentStock>=i.minimumStock).length}));const ws=XLSX.utils.json_to_sheet(data);autoWidth(ws,data);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Category Summary');XLSX.writeFile(wb,`Category_Summary_${today()}.xlsx`);}
 
 function createStyledSheet(data, title) {
@@ -1753,15 +1753,15 @@ async function exportAllToExcel(){
     const ws1=createStyledSheet(invData,'Inventory Report');
     XLSX.utils.book_append_sheet(wb,ws1,'Inventory');
 
-    const inData=transactions.filter(t=>t.transactionType==='INWARD').map(t=>({'Date':xlsDate(t.createdAt),'Item Code':t.item?.itemCode||'','Particular':t.item?.particular||'','Subsection':t.item?.subsection||'','Qty':t.quantity,'Unit Price':t.unitPrice,'Total Amount':t.totalAmount,'Vendor':t.vendor?.vendorName||'','Indent number':t.Indent number||''}));
+    const inData=transactions.filter(t=>t.transactionType==='INWARD').map(t=>({'Date':xlsDate(t.createdAt),'Item Code':t.item?.itemCode||'','Particular':t.item?.particular||'','Subsection':t.item?.subsection||'','Qty':t.quantity,'Unit Price':t.unitPrice,'Total Amount':t.totalAmount,'Vendor':t.vendor?.vendorName||'','indentNumber':t.indentNumber||''}));
     const ws2=createStyledSheet(inData.length?inData:[{'Note':'No inward transactions'}],'Inward Report');
     XLSX.utils.book_append_sheet(wb,ws2,'Inward');
 
-    const outData=transactions.filter(t=>t.transactionType==='OUTWARD').map(t=>({'Date':xlsDate(t.createdAt),'Item Code':t.item?.itemCode||'','Particular':t.item?.particular||'','Subsection':t.item?.subsection||'','Qty':t.quantity,'Employee':t.employeeName||'','Dept':t.department||'','Stock Before':t.stockBefore,'Stock After':t.stockAfter,'Indent number':t.Indent number||''}));
+    const outData=transactions.filter(t=>t.transactionType==='OUTWARD').map(t=>({'Date':xlsDate(t.createdAt),'Item Code':t.item?.itemCode||'','Particular':t.item?.particular||'','Subsection':t.item?.subsection||'','Qty':t.quantity,'Employee':t.employeeName||'','Dept':t.department||'','Stock Before':t.stockBefore,'Stock After':t.stockAfter,'indentNumber':t.indentNumber||''}));
     const ws3=createStyledSheet(outData.length?outData:[{'Note':'No outward transactions'}],'Outward Report');
     XLSX.utils.book_append_sheet(wb,ws3,'Outward');
 
-    const retData=transactions.filter(t=>t.transactionType==='RETURN').map(t=>({'Date':xlsDate(t.createdAt),'Item Code':t.item?.itemCode||'','Particular':t.item?.particular||'','Subsection':t.item?.subsection||'','Qty':t.quantity,'Employee':t.employeeName||'','Dept':t.department||'','Stock Before':t.stockBefore,'Stock After':t.stockAfter,'Indent number':t.Indent number||''}));
+    const retData=transactions.filter(t=>t.transactionType==='RETURN').map(t=>({'Date':xlsDate(t.createdAt),'Item Code':t.item?.itemCode||'','Particular':t.item?.particular||'','Subsection':t.item?.subsection||'','Qty':t.quantity,'Employee':t.employeeName||'','Dept':t.department||'','Stock Before':t.stockBefore,'Stock After':t.stockAfter,'indentNumber':t.indentNumber||''}));
     const ws4=createStyledSheet(retData.length?retData:[{'Note':'No return transactions'}],'Return Report');
     XLSX.utils.book_append_sheet(wb,ws4,'Returns');
 
