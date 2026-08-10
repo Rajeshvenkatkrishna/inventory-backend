@@ -37,7 +37,7 @@ model pricehistory {
   oldPrice   Float    @map("oldprice")
   newPrice   Float    @map("newprice")
   difference Float
-  percentage Float
+  percentage Float?
   createdAt  DateTime @default(now()) @map("createdat")
 
   item item @relation(fields: [itemId], references: [id])
