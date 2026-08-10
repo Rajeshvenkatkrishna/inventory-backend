@@ -14,10 +14,10 @@ exports.stockInward = async (req, res) => {
             expiryDate
         } = req.body;
 
-        // Validate quantity
         const qty = Number(quantity);
         const price = Number(unitPrice);
 
+        // Validate quantity
         if (!Number.isFinite(qty) || qty <= 0) {
             return res.status(400).json({
                 message: "Invalid quantity"
@@ -56,8 +56,7 @@ exports.stockInward = async (req, res) => {
 
             const difference = price - oldPrice;
 
-            // IMPORTANT:
-            // If old price is 0, percentage change is undefined.
+            // If old price is 0, percentage is undefined.
             // Store NULL instead of Infinity.
             const percentage =
                 oldPrice === 0
@@ -76,7 +75,7 @@ exports.stockInward = async (req, res) => {
         }
 
         /*
-         * UPDATE ITEM STOCK AND PRICE
+         * UPDATE ITEM
          */
         await prisma.item.update({
             where: { id: item.id },
@@ -88,7 +87,7 @@ exports.stockInward = async (req, res) => {
         });
 
         /*
-         * CREATE STOCK TRANSACTION
+         * CREATE INWARD TRANSACTION
          */
         await prisma.stocktransaction.create({
             data: {
@@ -162,7 +161,7 @@ exports.stockOutward = async (req, res) => {
 
         const stockBefore = Number(item.currentStock);
 
-        // Check stock
+        // Check available stock
         if (qty > stockBefore) {
             return res.status(400).json({
                 message: "Insufficient stock"
@@ -184,7 +183,7 @@ exports.stockOutward = async (req, res) => {
         });
 
         /*
-         * CREATE STOCK TRANSACTION
+         * CREATE OUTWARD TRANSACTION
          */
         await prisma.stocktransaction.create({
             data: {
@@ -274,7 +273,7 @@ exports.stockReturn = async (req, res) => {
         });
 
         /*
-         * CREATE STOCK TRANSACTION
+         * CREATE RETURN TRANSACTION
          */
         await prisma.stocktransaction.create({
             data: {
